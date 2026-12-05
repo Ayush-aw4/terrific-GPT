@@ -1,5 +1,11 @@
 import numpy as np
 from torch.nn import Linear
+import argparse
+import json
+import math
+import os
+import time
+
 class EmbeddingLayer:
     def __init__(self,vocab_size,embedding_dim):
         self.embeddings = np.random.randn(vocab_size,embedding_dim)*0.02
@@ -12,15 +18,50 @@ class EmbeddingLayer:
         return self.embeddings[inputs]
 
     def backward(self, prev_grad):
-        grad_embeddings = np.zeros(self.embeddings.shape)
-        np.add.at(grad_embeddings,self.inputs,prev_grad)
-
-        self.grad_embeddings += grad_embeddings
-        return grad_embeddings
+        np.add.at(self.grad_embeddings, self.inputs, prev_grad)
+        return None
 
     def get_params(self):
-        #later....
-        pass
+       return [("embeddings", self.embeddings, self.grad_embeddings)]
+
+class Linear:
+    def __init__(self, dim_in, dim_out, include_bias=True, init_std=0.02):
+        self.dim_in = dim_in
+        self.dim_out = dim_out
+        self.include_bias = include_bias
+
+        self.weights = np.random.randn(dim_in, dim_out) * init_std
+        self.grad_weights = np.zeros_like(self.weights)
+        if include_bias:
+            self.bias = np.zeros(dim_out)
+            self.grad_bias = np.zeros(dim_out)
+        else:
+            self.bias = None
+            self.grad_bias = None
+
+        self.inputs = None
+    def forward(self, inputs):
+        self.inputs = inputs
+        out = inputs @ self.weights
+        if self.include_bias:
+            out = out + self.bias
+        return out
+
+    def backward(self, prev_grad):
+        x2d = self.inputs.reshape(-1, self.dim_in)
+        g2d = prev_grad.reshape(-1, self.dim_out)
+
+        self.grad_weights += x2d.T @ g2d
+        if self.include_bias:
+            self.grad_bias += g2d.sum(axis=0)
+
+        return prev_grad @ self.weights.T
+
+    def get_params(self):
+        params = [("weights", self.weights, self.grad_weights)]
+        if self.include_bias:
+            params.append(("bias", self.bias, self.grad_bias))
+        return params
 
 class Softmax:
     def __init__(self):
