@@ -1,0 +1,1781 @@
+MACHINE LEARNING (ML): A COMPREHENSIVE GUIDE
+============================================
+
+A practical introduction to the ideas, mathematics, algorithms, tools, workflows,
+evaluation methods, and real-world applications of Machine Learning.
+
+This guide is designed as a broad reference. Machine Learning is a large and
+rapidly evolving field, so no single document can cover every algorithm or
+research topic. The sections below provide a structured foundation and point
+toward the major areas you can study in greater depth.
+
+CONTENTS
+--------
+ 1. What Is Machine Learning?
+ 2. Artificial Intelligence, Machine Learning, and Deep Learning
+ 3. How a Machine Learning System Learns
+ 4. The Main Types of Machine Learning
+ 5. The Machine Learning Workflow
+ 6. Data: Features, Labels, Datasets, and Data Quality
+ 7. Exploratory Data Analysis
+ 8. Data Preprocessing and Feature Engineering
+ 9. Mathematics Behind Machine Learning
+10. Core Machine Learning Algorithms
+11. Model Training and Optimization
+12. Evaluation Metrics
+13. Overfitting, Underfitting, and Generalization
+14. Model Validation and Data Leakage
+15. Deep Learning
+16. Neural Network Architectures
+17. Computer Vision
+18. Natural Language Processing
+19. Recommendation Systems
+20. Time-Series Machine Learning
+21. Reinforcement Learning
+22. Generative AI and Large Language Models
+23. Interpretability, Explainability, and Fairness
+24. MLOps and Production Deployment
+25. Tools and Libraries
+26. Common Machine Learning Applications
+27. Common Mistakes and Practical Advice
+28. A Suggested Learning Roadmap
+29. Glossary of Important Terms
+30. Final Perspective
+
+
+1. WHAT IS MACHINE LEARNING?
+----------------------------
+Machine Learning is a branch of Artificial Intelligence (AI) in which computer
+systems learn patterns from data and use those patterns to make predictions,
+classifications, decisions, or generate useful outputs.
+
+In traditional programming, a developer writes explicit instructions:
+    Input + Rules -> Output
+
+In Machine Learning, a developer provides data and a learning algorithm:
+    Examples + Learning Algorithm -> Trained Model
+
+The trained model can then process new inputs:
+    New Input + Trained Model -> Prediction
+
+For example, consider an email spam filter. Instead of writing a rule for every
+possible spam message, a machine learning model can learn from examples labelled
+"spam" and "not spam". It can then estimate whether a new email is likely to be
+spam.
+
+Other examples include:
+- Predicting house prices from property characteristics.
+- Detecting fraudulent financial transactions.
+- Identifying objects in photographs.
+- Forecasting product demand.
+- Translating text between languages.
+- Recommending films, songs, or products.
+- Detecting defects in manufactured products.
+- Estimating whether a customer may leave a service.
+
+A machine learning model does not automatically understand the world as a
+human does. It learns statistical or computational patterns from the examples,
+representations, objectives, and feedback supplied during development.
+
+
+2. ARTIFICIAL INTELLIGENCE, MACHINE LEARNING, AND DEEP LEARNING
+----------------------------------------------------------------
+Artificial Intelligence (AI):
+A broad field concerned with creating systems that perform tasks associated
+with intelligent behaviour, such as reasoning, planning, perception, language,
+and decision-making.
+
+Machine Learning (ML):
+A part of AI focused on methods that learn patterns or useful functions from
+data rather than relying only on manually written rules.
+
+Deep Learning (DL):
+A part of Machine Learning that uses neural networks with multiple layers to
+learn complex representations. Deep learning is especially important in modern
+computer vision, speech recognition, language models, and generative AI.
+
+A simplified relationship is:
+
+    Artificial Intelligence
+        |
+        +-- Machine Learning
+                |
+                +-- Deep Learning
+
+Not every AI system uses machine learning, and not every machine learning
+system uses deep learning. A linear regression model is ML but not deep
+learning. A hand-written chess search algorithm can be AI without being ML.
+
+
+3. HOW A MACHINE LEARNING SYSTEM LEARNS
+---------------------------------------
+A machine learning system generally contains:
+
+1. Data
+   The examples from which the system learns. Data may be tables, images,
+   audio, text, video, sensor readings, or a combination.
+
+2. Features or inputs
+   The information provided to the model. In a house-price model, examples
+   include area, location, number of rooms, and property age.
+
+3. Target or label
+   The desired answer in supervised learning. For example, the known sale
+   price of each house.
+
+4. Model
+   A parameterised mathematical function that maps inputs to outputs.
+
+5. Loss function
+   A numerical measure of how far the model's predictions are from the desired
+   answers. The learning process attempts to reduce this loss.
+
+6. Optimisation algorithm
+   A method used to adjust model parameters to improve performance.
+
+7. Evaluation
+   Testing how well the trained model performs on data it did not use to learn.
+
+A simplified training loop is:
+
+    Initialise model parameters
+    Repeat:
+        Make predictions on training examples
+        Calculate the loss
+        Calculate how parameters should change
+        Update the parameters
+    Evaluate on separate data
+
+The model's parameters are values learned from data. Hyperparameters are
+settings selected by the developer, such as learning rate, tree depth, batch
+size, or number of training epochs.
+
+The central goal is not simply to memorise the training examples. It is to
+learn patterns that remain useful on new, previously unseen examples.
+
+
+4. THE MAIN TYPES OF MACHINE LEARNING
+-------------------------------------
+
+4.1 Supervised Learning
+-----------------------
+Supervised learning uses examples that include both inputs and known target
+outputs. The model learns a mapping from inputs to targets.
+
+The two most common task categories are:
+
+A. Regression
+Regression predicts a numerical value.
+
+Examples:
+- Predicting the price of a house.
+- Forecasting monthly sales.
+- Estimating a vehicle's fuel consumption.
+- Predicting delivery time.
+
+Common regression algorithms include Linear Regression, Decision Tree
+Regression, Random Forest Regression, Gradient Boosting Regression, and
+Support Vector Regression.
+
+B. Classification
+Classification predicts a category or class.
+
+Examples:
+- Spam or not spam.
+- Healthy or diseased, in a properly validated medical setting.
+- Cat, dog, or bird.
+- Fraudulent or legitimate transaction.
+
+Classification can be:
+- Binary: two classes.
+- Multiclass: more than two mutually exclusive classes.
+- Multilabel: one example can have several labels at once.
+
+Common algorithms include Logistic Regression, Naive Bayes, k-Nearest
+Neighbours, Decision Trees, Random Forests, Support Vector Machines, and
+gradient-boosted trees.
+
+4.2 Unsupervised Learning
+-------------------------
+Unsupervised learning uses data without target labels. The aim is to discover
+structure or patterns in the inputs.
+
+Common tasks include:
+
+A. Clustering
+Grouping similar examples together.
+Algorithms: K-Means, DBSCAN, and hierarchical clustering.
+
+B. Dimensionality Reduction
+Representing data with fewer variables while retaining useful information.
+Methods: Principal Component Analysis (PCA), t-SNE, and UMAP.
+
+C. Anomaly Detection
+Identifying unusual examples that differ from typical data.
+Methods include Isolation Forest, Local Outlier Factor, and autoencoders.
+
+D. Association Analysis
+Finding items or events that frequently occur together.
+Example: products commonly purchased in the same transaction.
+Methods include Apriori and FP-Growth.
+
+Unsupervised algorithms do not automatically discover meaningful categories.
+The patterns they find must be checked against domain knowledge and the
+intended use of the system.
+
+4.3 Semi-Supervised Learning
+----------------------------
+Semi-supervised learning combines a relatively small labelled dataset with a
+larger unlabelled dataset. It can be useful when collecting labels is expensive,
+slow, or requires experts.
+
+4.4 Self-Supervised Learning
+----------------------------
+Self-supervised learning creates a learning signal from the data itself.
+For example, a language model may learn by predicting missing or next tokens.
+An image model may learn by matching different views of the same image.
+
+Self-supervised pretraining can produce useful representations that are later
+adapted to specific tasks.
+
+4.5 Reinforcement Learning
+--------------------------
+Reinforcement Learning (RL) trains an agent to make decisions by interacting
+with an environment. The agent receives observations, takes actions, and
+obtains rewards or penalties.
+
+The goal is to learn a policy that maximises expected cumulative reward.
+
+Examples include robotics, game-playing, resource allocation, and some
+sequential control problems. RL is different from ordinary supervised learning
+because the correct action is not necessarily supplied for every situation.
+
+
+5. THE MACHINE LEARNING WORKFLOW
+--------------------------------
+A practical ML project typically follows these stages:
+
+Stage 1: Define the problem
+- What decision or prediction should the model support?
+- Who will use the prediction?
+- What is the target variable?
+- What counts as success?
+- What are the risks of an incorrect prediction?
+- Is ML actually necessary, or would a simpler rule-based solution work?
+
+Stage 2: Collect data
+Possible sources include databases, APIs, sensors, surveys, logs, public
+datasets, experiments, and human annotations. Check permission, privacy,
+licensing, and representativeness.
+
+Stage 3: Understand the data
+Inspect the schema, data types, distributions, class balance, missing values,
+duplicates, outliers, and possible data-quality problems.
+
+Stage 4: Explore the data
+Use summary statistics and visualisations to understand the relationships
+between variables and the target.
+
+Stage 5: Split the data
+Create training, validation, and test sets using a strategy appropriate to the
+problem. For time-dependent data, avoid random splitting that leaks future
+information into the past.
+
+Stage 6: Preprocess the data
+Handle missing values, encode categorical variables, scale numerical
+variables when appropriate, and prepare images, text, audio, or other inputs.
+
+Stage 7: Establish a baseline
+Train a simple model or create a simple reference prediction. A baseline helps
+determine whether more sophisticated methods actually improve performance.
+
+Stage 8: Train models
+Try appropriate algorithms, fit them on training data, and tune their
+hyperparameters using validation data or cross-validation.
+
+Stage 9: Evaluate
+Use metrics that reflect the real objective. Inspect errors, performance across
+important groups, and performance under realistic conditions.
+
+Stage 10: Interpret and review
+Understand which patterns the model uses, where it fails, and whether its
+behaviour is acceptable for the intended application.
+
+Stage 11: Deploy
+Integrate the model into an application, API, batch process, device, or
+decision-support workflow.
+
+Stage 12: Monitor and maintain
+Track data quality, latency, errors, model performance, drift, and changes in
+the real-world environment. Retrain or revise the system when needed.
+
+Machine learning is iterative. A result from evaluation may reveal that the
+data, problem definition, or model needs to be reconsidered.
+
+
+6. DATA: FEATURES, LABELS, DATASETS, AND DATA QUALITY
+-----------------------------------------------------
+A dataset is a collection of examples. In tabular data, each row often
+represents one example and each column represents a variable.
+
+Feature:
+An input variable used by a model.
+
+Target:
+The output variable a supervised model is intended to predict.
+
+Label:
+The known target value attached to a training example.
+
+Sample or observation:
+One individual example in a dataset.
+
+Feature matrix:
+A matrix commonly written as X, containing input features.
+
+Target vector:
+A vector commonly written as y, containing target values.
+
+Structured data:
+Data organised into a fixed schema, such as rows and columns in a database.
+
+Unstructured data:
+Data such as images, audio, video, or free-form text that does not naturally
+fit a simple tabular schema.
+
+Data quality matters enormously. Important problems include:
+- Missing values.
+- Incorrect or inconsistent labels.
+- Duplicate examples.
+- Measurement errors.
+- Biased sampling.
+- Outliers.
+- Outdated records.
+- Different units or formats.
+- Class imbalance.
+- Data collected under conditions unlike those expected after deployment.
+
+A large dataset is not automatically a good dataset. Relevant, reliable,
+representative data is often more valuable than simply collecting more rows.
+
+Data annotation is the process of assigning labels to examples. Annotation
+quality should be measured, especially when humans may disagree or when the
+task is subjective.
+
+
+7. EXPLORATORY DATA ANALYSIS (EDA)
+----------------------------------
+Exploratory Data Analysis is the process of investigating a dataset before
+building models. It helps reveal structure, errors, relationships, and
+unexpected patterns.
+
+Typical EDA tasks:
+- View the number of rows and columns.
+- Inspect column names and data types.
+- Calculate mean, median, standard deviation, minimum, and maximum.
+- Count missing values and duplicates.
+- Examine unique values in categorical columns.
+- Plot numerical distributions.
+- Compare feature distributions across target classes.
+- Inspect correlations carefully.
+- Identify outliers and unusual records.
+
+Useful visualisations:
+- Histogram: distribution of a numerical feature.
+- Bar chart: counts or values for categories.
+- Box plot: median, spread, and potential outliers.
+- Scatter plot: relationship between two numerical variables.
+- Correlation heatmap: pairwise linear correlation estimates.
+- Line chart: changes over time.
+- Confusion matrix: classification outcomes.
+
+Correlation does not prove causation. A feature that is strongly associated
+with a target may be a proxy for another variable, a result of data leakage,
+or a relationship that will not remain stable in production.
+
+
+8. DATA PREPROCESSING AND FEATURE ENGINEERING
+---------------------------------------------
+
+8.1 Missing Values
+------------------
+Missing data can be handled by:
+- Removing rows or columns when justified.
+- Filling numerical values with a mean or median.
+- Filling categorical values with a mode or an explicit "unknown" category.
+- Using more advanced imputation methods.
+- Adding a feature indicating whether a value was missing.
+
+The right method depends on why values are missing and how the data will be
+used. Imputation statistics must be learned from training data only, then
+applied to validation, test, and production data.
+
+8.2 Categorical Encoding
+------------------------
+Many algorithms require numerical inputs.
+
+Common techniques:
+- Ordinal encoding: maps categories to integer codes when there is a genuine
+  order, such as low, medium, and high.
+- One-hot encoding: creates a separate binary indicator for each category.
+- Frequency encoding: represents a category using how often it occurs.
+- Target encoding: uses target statistics for categories; this must be designed
+  carefully to avoid target leakage.
+
+Arbitrary integer codes can accidentally imply an order that does not exist.
+
+8.3 Feature Scaling
+------------------
+Scaling changes the numerical range of features.
+
+Standardisation:
+Transforms a feature using its training-set mean and standard deviation.
+
+Min-max scaling:
+Maps values into a selected range, often between zero and one.
+
+Robust scaling:
+Uses statistics such as the median and interquartile range, making it less
+sensitive to extreme values.
+
+Scaling is important for many distance-based and gradient-based methods, such
+as KNN, SVMs, and neural networks. Decision trees and many tree ensembles
+usually do not require feature scaling.
+
+8.4 Outliers
+------------
+Outliers are observations far from the typical range. They may be errors,
+rare but valid cases, or important events. Do not remove them automatically.
+Investigate their cause and consider robust models or transformations.
+
+8.5 Feature Engineering
+-----------------------
+Feature engineering creates or transforms input variables to make useful
+patterns easier for a model to learn.
+
+Examples:
+- Extracting day of week, month, or holiday status from a timestamp.
+- Calculating price per square metre.
+- Combining related measurements into a ratio.
+- Extracting image edges or colour statistics.
+- Converting text into token counts or embeddings.
+- Creating lag features for time-series forecasting.
+
+Feature engineering should use only information that would genuinely be
+available at prediction time.
+
+8.6 Pipelines
+-------------
+A preprocessing pipeline combines transformations and model fitting into one
+repeatable sequence. Pipelines help prevent inconsistent preprocessing and
+reduce data leakage during cross-validation.
+
+In scikit-learn, Pipeline and ColumnTransformer are commonly used for this
+purpose.
+
+
+9. MATHEMATICS BEHIND MACHINE LEARNING
+--------------------------------------
+You do not need to master every mathematical topic before building your first
+model. However, mathematics helps explain why algorithms work, how they fail,
+and how to improve them.
+
+9.1 Linear Algebra
+------------------
+Linear algebra describes vectors, matrices, and transformations.
+
+Important concepts:
+- Scalars, vectors, and matrices.
+- Matrix addition and multiplication.
+- Dot products.
+- Matrix transpose.
+- Norms and distances.
+- Linear independence and basis.
+- Rank.
+- Eigenvalues and eigenvectors.
+- Singular Value Decomposition (SVD).
+
+In ML, a feature matrix is often represented as X. A model may multiply X by
+a vector of weights to produce predictions.
+
+9.2 Calculus
+------------
+Calculus studies change and accumulation.
+
+Important concepts:
+- Functions and derivatives.
+- Partial derivatives.
+- Gradients.
+- Chain rule.
+- Multivariable differentiation.
+- Jacobians and Hessians.
+- Local minima, maxima, and saddle points.
+
+The gradient describes how a function changes with respect to its parameters.
+Gradient-based optimisation uses it to update model parameters.
+
+9.3 Probability and Statistics
+------------------------------
+Probability represents uncertainty. Statistics helps summarise data and draw
+conclusions from samples.
+
+Important concepts:
+- Random variables.
+- Probability distributions.
+- Conditional probability.
+- Bayes' theorem.
+- Expectation and variance.
+- Covariance and correlation.
+- Sampling and estimation.
+- Confidence intervals.
+- Hypothesis testing.
+- Likelihood and maximum likelihood estimation.
+- Common distributions: Bernoulli, Binomial, Gaussian, Poisson, and others.
+
+A model's prediction may be a point estimate or a probability distribution.
+Understanding uncertainty is important when decisions carry risk.
+
+9.4 Optimisation
+----------------
+Optimisation seeks parameters that minimise or maximise an objective function.
+
+Important concepts:
+- Objective and loss functions.
+- Gradient descent.
+- Stochastic gradient descent.
+- Mini-batch gradient descent.
+- Learning rate.
+- Momentum.
+- Adaptive optimisers such as Adam.
+- Constraints and regularisation.
+
+9.5 Information Theory
+----------------------
+Information theory provides ways to measure uncertainty and information.
+
+Important concepts:
+- Entropy.
+- Cross-entropy.
+- Kullback-Leibler (KL) divergence.
+- Mutual information.
+
+Entropy and cross-entropy are used in several classification and deep learning
+objectives.
+
+
+10. CORE MACHINE LEARNING ALGORITHMS
+------------------------------------
+
+10.1 Linear Regression
+----------------------
+Linear Regression models a numerical target as a weighted combination of
+input features.
+
+A simple form is:
+
+    y_hat = w*x + b
+
+A multiple-feature form is:
+
+    y_hat = X*w + b
+
+The model learns weights that minimise a chosen error, commonly squared error.
+
+Advantages:
+- Simple and fast.
+- Easy to interpret in many settings.
+- Useful as a baseline.
+
+Limitations:
+- A basic linear model cannot represent every nonlinear relationship.
+- Sensitive to certain data problems and influential observations.
+- Correlated features can make individual coefficients difficult to interpret.
+
+10.2 Logistic Regression
+------------------------
+Despite its name, Logistic Regression is commonly used for classification.
+It estimates class probabilities, often by applying a sigmoid function to a
+linear score for binary classification.
+
+Advantages:
+- Efficient and interpretable.
+- Produces probability estimates.
+- Strong baseline for many classification problems.
+
+Limitations:
+- The standard model has a linear decision boundary in its feature space.
+- May need feature engineering for complex relationships.
+
+10.3 k-Nearest Neighbours (KNN)
+-------------------------------
+KNN predicts using the labels or values of nearby training examples.
+For classification, it often chooses the most common class among the nearest
+neighbours. For regression, it may average their target values.
+
+Advantages:
+- Easy to understand.
+- Little explicit training.
+
+Limitations:
+- Prediction can be slow on large datasets.
+- Sensitive to feature scaling and distance choice.
+- Performance can deteriorate in high-dimensional spaces.
+
+10.4 Decision Trees
+-------------------
+A Decision Tree repeatedly splits data using feature-based questions. The
+result is a tree of decisions that leads to a prediction.
+
+Advantages:
+- Captures nonlinear patterns and interactions.
+- Often needs little feature scaling.
+- Can be visualised and explained.
+
+Limitations:
+- A deep tree can overfit.
+- Small data changes can produce a different tree.
+- A single tree may be less accurate than an ensemble.
+
+10.5 Random Forest
+------------------
+A Random Forest combines many decision trees. It trains trees on randomised
+samples and feature subsets, then combines their predictions.
+
+Advantages:
+- Often strong on tabular data.
+- Can model nonlinear relationships.
+- Usually more stable than a single tree.
+
+Limitations:
+- Larger and less directly interpretable than one tree.
+- May require more memory and computation.
+- Can be less convenient for very large, sparse, or highly specialised data.
+
+10.6 Gradient Boosting
+----------------------
+Gradient Boosting builds an ensemble of weak learners sequentially. Each new
+learner is trained to improve the current ensemble's errors according to an
+objective.
+
+Popular implementations include:
+- XGBoost.
+- LightGBM.
+- CatBoost.
+- Scikit-learn's HistGradientBoosting estimators.
+
+Boosted trees are widely used for structured/tabular data. They can achieve
+excellent performance but still require validation and careful tuning.
+
+10.7 Support Vector Machines (SVM)
+----------------------------------
+An SVM seeks a decision boundary with a large margin between classes. Kernel
+methods can represent nonlinear decision boundaries.
+
+Advantages:
+- Effective in some high-dimensional settings.
+- Flexible through kernel functions.
+- Can perform well on smaller or medium-sized datasets.
+
+Limitations:
+- Scaling is generally important.
+- Training can become expensive on large datasets.
+- Kernel and parameter selection can be difficult.
+
+10.8 Naive Bayes
+----------------
+Naive Bayes applies Bayes' theorem with simplifying conditional-independence
+assumptions. It is often used in text classification and as a fast baseline.
+
+Advantages:
+- Fast and simple.
+- Can work well with sparse text features.
+- Often effective with limited training data.
+
+Limitations:
+- Its independence assumptions may be unrealistic.
+- Probability estimates may be poorly calibrated.
+
+10.9 Clustering Algorithms
+--------------------------
+K-Means:
+Partitions data into a selected number of clusters by assigning points to
+nearby cluster centres and updating those centres.
+
+DBSCAN:
+Groups dense regions and can identify points that do not belong to dense
+clusters. It does not require choosing the number of clusters in advance, but
+it is sensitive to distance scale and density settings.
+
+Hierarchical Clustering:
+Builds a hierarchy of clusters, often represented by a dendrogram.
+
+10.10 Dimensionality Reduction
+------------------------------
+PCA finds directions that explain large amounts of variance in numerical data.
+It is a linear technique and is sensitive to scaling.
+
+t-SNE and UMAP are often used to visualise high-dimensional data in two or
+three dimensions. Visual clusters in these projections should not automatically
+be treated as proof of real-world cluster structure.
+
+10.11 Anomaly Detection
+-----------------------
+Anomaly detection identifies examples that differ from typical observations.
+Applications include fraud investigation, equipment monitoring, and network
+security. The meaning of an anomaly depends on the context and the cost of
+false alarms.
+
+
+11. MODEL TRAINING AND OPTIMISATION
+-----------------------------------
+Training is the process of adjusting model parameters using data and an
+optimisation objective.
+
+Epoch:
+One complete pass through the training dataset.
+
+Batch:
+A subset of training examples processed together.
+
+Batch size:
+The number of examples in one batch.
+
+Iteration or step:
+One parameter update, commonly after processing a batch.
+
+Learning rate:
+The size of parameter updates. A rate that is too high may make training
+unstable; one that is too low may make learning very slow.
+
+Loss:
+A numerical objective measuring prediction error or another training goal.
+
+Common losses:
+- Mean Squared Error (MSE): frequently used for regression.
+- Mean Absolute Error (MAE): regression loss based on absolute errors.
+- Binary Cross-Entropy: commonly used for binary classification.
+- Categorical Cross-Entropy: commonly used for multiclass classification.
+- Hinge Loss: used in some margin-based classification methods.
+- Dice Loss and Focal Loss: used in certain segmentation and imbalanced
+  classification settings.
+
+Optimisers:
+- Batch Gradient Descent: uses the entire training set for an update.
+- Stochastic Gradient Descent (SGD): uses one example per update.
+- Mini-batch SGD: uses a small batch per update.
+- Momentum: uses a moving direction based on previous gradients.
+- Adam: adapts update sizes using estimates of gradient moments.
+- AdamW: separates weight decay from the gradient-based update.
+
+Regularisation:
+Techniques that discourage overly complex models or reduce overfitting.
+Examples include L1 regularisation, L2 regularisation, dropout, data
+augmentation, and early stopping.
+
+Learning-rate schedules:
+Methods for changing the learning rate during training. Examples include
+step decay, cosine schedules, and warm-up followed by decay.
+
+In deep learning, training curves for training loss and validation loss can
+help reveal optimisation problems and overfitting.
+
+
+12. EVALUATION METRICS
+----------------------
+A model should be evaluated with metrics suited to its actual purpose.
+A single score rarely explains every aspect of model quality.
+
+12.1 Regression Metrics
+-----------------------
+Mean Absolute Error (MAE):
+The average absolute difference between predictions and true values. It is
+expressed in the target's units.
+
+Mean Squared Error (MSE):
+The average squared prediction error. Large errors receive a larger penalty.
+
+Root Mean Squared Error (RMSE):
+The square root of MSE. It is expressed in the target's units.
+
+R-squared (R2):
+Measures how much variation in the target is explained relative to a baseline
+that predicts the mean, under the metric's usual definition. It can be
+negative on test data when predictions are worse than that baseline.
+
+Mean Absolute Percentage Error (MAPE):
+Expresses errors as percentages, but it can behave badly when true values are
+zero or close to zero.
+
+12.2 Classification Metrics
+---------------------------
+Confusion Matrix:
+A table comparing actual and predicted classes.
+
+For binary classification:
+- True Positive (TP): positive example correctly predicted as positive.
+- True Negative (TN): negative example correctly predicted as negative.
+- False Positive (FP): negative example incorrectly predicted as positive.
+- False Negative (FN): positive example incorrectly predicted as negative.
+
+Accuracy:
+    (TP + TN) / (TP + TN + FP + FN)
+
+Precision:
+    TP / (TP + FP)
+
+Recall or Sensitivity:
+    TP / (TP + FN)
+
+Specificity:
+    TN / (TN + FP)
+
+F1 Score:
+The harmonic mean of precision and recall.
+
+Accuracy can be misleading when classes are imbalanced. For example, a model
+that always predicts the majority class may achieve high accuracy while
+failing to detect the minority class.
+
+ROC Curve and ROC-AUC:
+The ROC curve shows the trade-off between true-positive rate and false-positive
+rate across decision thresholds. ROC-AUC summarises ranking ability across
+those thresholds.
+
+Precision-Recall Curve and Average Precision:
+Often especially informative when the positive class is rare.
+
+Log Loss:
+Evaluates predicted probabilities and penalises confident incorrect
+predictions.
+
+Balanced Accuracy:
+Averages recall across classes, giving each class equal weight.
+
+Macro, Micro, and Weighted averages:
+- Macro: calculate the metric per class and average classes equally.
+- Micro: aggregate contributions across classes before calculating.
+- Weighted: average per-class metrics using class support as weights.
+
+12.3 Segmentation Metrics
+-------------------------
+Intersection over Union (IoU):
+Measures overlap between a predicted region and the ground-truth region.
+
+    IoU = Intersection / Union
+
+Dice Coefficient:
+Another overlap measure, closely related to F1 for binary masks.
+
+    Dice = 2 * Intersection / (Predicted Area + Ground-Truth Area)
+
+Pixel Accuracy:
+The proportion of pixels assigned the correct class. It can be misleading
+when some classes occupy much more image area than others.
+
+Mean IoU:
+The average IoU over selected classes. Always state how absent classes and
+ignored or unlabeled pixels are handled.
+
+12.4 Ranking and Recommendation Metrics
+---------------------------------------
+Examples include Precision@K, Recall@K, Mean Average Precision, Mean
+Reciprocal Rank, and Normalised Discounted Cumulative Gain (NDCG).
+
+12.5 Choosing a Metric
+----------------------
+Choose metrics based on the real costs of mistakes. In medical screening,
+missing a positive case may be especially costly. In fraud detection,
+investigators may have limited capacity to review alerts. In forecasting,
+large errors may matter more than small ones.
+
+Also examine:
+- Performance by important user or data groups.
+- Calibration of predicted probabilities.
+- Robustness to noise and distribution changes.
+- Inference latency and computational cost.
+- Human review requirements and operational impact.
+
+
+13. OVERFITTING, UNDERFITTING, AND GENERALIZATION
+-------------------------------------------------
+Underfitting:
+The model is too simple, insufficiently trained, or poorly configured to
+capture important patterns. It performs poorly even on training data.
+
+Overfitting:
+The model learns details or noise specific to the training data and performs
+poorly on new data. Training performance may be excellent while validation
+or test performance is weaker.
+
+Good generalization:
+The model performs reliably on new examples drawn from the conditions in
+which it is intended to operate.
+
+Bias-Variance Trade-off:
+A useful conceptual framework for understanding model error. Very simple
+models may have high bias, while highly flexible models may have high
+variance. The practical objective is to balance fit and generalisation.
+
+Common ways to reduce overfitting:
+- Collect more representative training data.
+- Use data augmentation where appropriate.
+- Reduce model complexity.
+- Apply regularisation.
+- Use dropout in suitable neural networks.
+- Use early stopping.
+- Tune hyperparameters with correct validation.
+- Remove leakage and duplicate examples.
+- Use cross-validation when suitable.
+
+A model should not be selected solely because it achieves the lowest training
+loss.
+
+
+14. MODEL VALIDATION AND DATA LEAKAGE
+-------------------------------------
+Training set:
+Used to fit model parameters.
+
+Validation set:
+Used to compare models, tune hyperparameters, and make development decisions.
+
+Test set:
+Held back until the end to estimate performance on unseen data.
+
+Cross-validation:
+A method that repeatedly trains and validates on different folds of the data.
+In K-fold cross-validation, the dataset is divided into K parts; each part is
+used for validation while the others are used for training in turn.
+
+Stratified cross-validation:
+Attempts to preserve class proportions across folds.
+
+Group cross-validation:
+Keeps related samples, such as records from the same person or device, in the
+same fold when necessary.
+
+Time-series validation:
+Uses chronological splits so future observations do not inform predictions
+about the past.
+
+Data leakage:
+An error in which information unavailable at prediction time enters training
+or evaluation. Leakage can make performance look far better than it will be
+in real use.
+
+Examples:
+- Scaling the complete dataset before splitting.
+- Using future information to create a feature.
+- Including a variable that directly reveals the target.
+- Putting near-duplicate images in both training and test sets.
+- Splitting records from the same person across train and test when the
+  deployment goal requires generalising to new people.
+
+Fit preprocessing steps on training data only. Then apply the fitted
+transformations to validation, test, and production data.
+
+
+15. DEEP LEARNING
+-----------------
+Deep Learning uses neural networks with multiple layers. These networks learn
+representations by composing many mathematical operations.
+
+A basic artificial neuron:
+1. Receives input values.
+2. Multiplies them by weights.
+3. Adds a bias.
+4. Applies an activation function.
+5. Produces an output.
+
+A simple expression is:
+
+    z = w1*x1 + w2*x2 + ... + wn*xn + b
+    output = activation(z)
+
+Common activation functions:
+- ReLU: max(0, x).
+- Sigmoid: maps a value to a range between zero and one.
+- Tanh: maps values to a range between negative one and one.
+- Softmax: converts a vector of scores into a probability distribution.
+
+A neural network usually contains:
+- Input layer.
+- One or more hidden layers.
+- Output layer.
+
+Forward propagation:
+Computes predictions by passing data through the network.
+
+Backpropagation:
+Uses the chain rule to compute gradients of the loss with respect to model
+parameters.
+
+Optimisation:
+Uses gradients to update the parameters and reduce the loss.
+
+Deep learning often benefits from large datasets and specialised hardware such
+as GPUs, but the required resources depend strongly on the task and model.
+
+
+16. NEURAL NETWORK ARCHITECTURES
+--------------------------------
+
+16.1 Multilayer Perceptrons (MLPs)
+----------------------------------
+Fully connected neural networks in which each layer connects to the next.
+Often used for tabular data, simple classification, and as components of
+larger architectures.
+
+16.2 Convolutional Neural Networks (CNNs)
+-----------------------------------------
+CNNs use convolutional filters to detect local patterns. They are widely used
+for image classification, object detection, and segmentation.
+
+Important ideas:
+- Convolution filters or kernels.
+- Feature maps.
+- Stride and padding.
+- Pooling.
+- Receptive fields.
+- Channels.
+- Residual connections.
+
+Common CNN families include LeNet, AlexNet, VGG, ResNet, EfficientNet, and
+MobileNet.
+
+16.3 Recurrent Neural Networks (RNNs)
+------------------------------------
+RNNs process sequences while maintaining a hidden state. They were used for
+language, speech, and time-series tasks.
+
+LSTMs and GRUs are gated recurrent architectures designed to improve the
+handling of longer dependencies compared with basic RNNs.
+
+16.4 Transformers
+-----------------
+Transformers use attention mechanisms to model relationships between tokens
+or other elements in a sequence or structured input.
+
+Important concepts:
+- Tokenisation.
+- Embeddings.
+- Positional information.
+- Queries, keys, and values.
+- Self-attention.
+- Multi-head attention.
+- Feed-forward layers.
+- Residual connections and normalisation.
+- Encoder and decoder blocks.
+
+Transformers are central to many modern language, vision, audio, and
+multimodal systems.
+
+16.5 Autoencoders
+-----------------
+An autoencoder learns to encode an input into a compact representation and
+then reconstruct it. Variants are used for representation learning,
+compression, denoising, and anomaly detection.
+
+16.6 Generative Adversarial Networks (GANs)
+-------------------------------------------
+A GAN contains a generator that creates samples and a discriminator that tries
+to distinguish generated samples from real data. The two networks are trained
+in competition.
+
+16.7 Diffusion Models
+---------------------
+Diffusion models learn to generate data by reversing a gradual noising process.
+They are widely used in image generation and are also studied for audio,
+video, and other modalities.
+
+
+17. COMPUTER VISION
+-------------------
+Computer Vision is the field of enabling computers to interpret visual data,
+such as images and video.
+
+Major tasks:
+
+Image Classification:
+Assigns one or more labels to an entire image.
+
+Object Detection:
+Finds and classifies objects, usually with bounding boxes.
+
+Semantic Segmentation:
+Assigns a class label to each pixel. Different objects of the same class share
+the same class label.
+
+Instance Segmentation:
+Separates individual object instances as well as classifying them.
+
+Panoptic Segmentation:
+Combines semantic and instance segmentation.
+
+Image Keypoint Detection:
+Predicts important points, such as body joints or facial landmarks.
+
+Optical Flow:
+Estimates apparent motion between video frames.
+
+Common approaches and architectures:
+- CNN-based models.
+- ResNet and EfficientNet backbones.
+- U-Net and its variants.
+- FCN.
+- DeepLab.
+- Feature Pyramid Networks.
+- YOLO family of object detectors.
+- Mask R-CNN.
+- Vision Transformers (ViT).
+
+Important computer vision considerations:
+- Image size and resolution.
+- Colour channels and normalisation.
+- Bounding-box and mask formats.
+- Data augmentation.
+- Class imbalance.
+- Annotation quality.
+- Train/test separation by subject, location, or video where needed.
+- Inference speed and memory limits.
+
+Image augmentation may include cropping, flipping, rotation, colour changes,
+or geometric transformations. Augmentations must preserve the label's meaning.
+For segmentation, geometric transformations must be applied consistently to
+both the image and its mask.
+
+For pixel-wise tasks, unlabeled or ignored pixels should be excluded correctly
+from the loss and evaluation metrics.
+
+
+18. NATURAL LANGUAGE PROCESSING (NLP)
+-------------------------------------
+Natural Language Processing focuses on computational analysis and generation
+of human language.
+
+Common tasks:
+- Text classification.
+- Sentiment analysis.
+- Named Entity Recognition (NER).
+- Machine translation.
+- Summarisation.
+- Question answering.
+- Information extraction.
+- Search and retrieval.
+- Text generation.
+
+Traditional NLP representations:
+- Bag of Words.
+- N-grams.
+- TF-IDF.
+- Static word embeddings such as Word2Vec and GloVe.
+
+Modern NLP:
+Transformer-based language models use contextual representations. The meaning
+of a token representation can depend on the surrounding text.
+
+Tokenisation:
+Converts text into units called tokens. Tokens may be words, subwords,
+characters, or other pieces.
+
+Embeddings:
+Dense numerical representations of tokens, sentences, documents, or other
+objects.
+
+Sequence length:
+The number of tokens processed in a model input. Longer sequences can require
+substantially more computation and memory, depending on the architecture.
+
+NLP evaluation depends on the task. Classification metrics, BLEU, ROUGE,
+perplexity, retrieval metrics, and human evaluation may all be relevant in
+different settings.
+
+
+19. RECOMMENDATION SYSTEMS
+--------------------------
+Recommendation systems predict or rank items that may be useful or appealing
+to a user.
+
+Examples:
+- Films and television programmes.
+- Music.
+- Products.
+- News articles.
+- Online courses.
+- Social media content.
+
+Common approaches:
+
+Collaborative Filtering:
+Uses patterns of interactions among users and items. Users with similar
+behaviour may receive similar recommendations.
+
+Content-Based Filtering:
+Recommends items with features similar to items a user has liked before.
+
+Matrix Factorisation:
+Represents users and items with learned latent vectors and estimates their
+compatibility.
+
+Hybrid Systems:
+Combine collaborative, content-based, and other signals.
+
+Important challenges:
+- Cold-start problems for new users or items.
+- Sparse interaction data.
+- Popularity bias.
+- Feedback loops.
+- Changing user interests.
+- Ranking quality and diversity.
+
+
+20. TIME-SERIES MACHINE LEARNING
+-------------------------------
+Time-series data consists of observations ordered in time, such as hourly
+electricity use, daily sales, market prices, or machine sensor readings.
+
+Important concepts:
+- Trend: long-term movement.
+- Seasonality: repeating patterns at known intervals.
+- Cycles: longer-term fluctuations that may not have fixed periods.
+- Noise: irregular variation.
+- Lag: a previous observation used as an input.
+- Forecast horizon: how far into the future predictions are made.
+- Stationarity: statistical properties that remain stable over time, under a
+  chosen definition.
+
+Methods range from simple baselines and exponential smoothing to ARIMA,
+tree-based models with lag features, and deep learning architectures.
+
+Time-series data must be split chronologically. Randomly shuffling observations
+can cause future information to leak into training.
+
+Useful baselines include the last observed value, seasonal naive forecasts,
+and simple moving averages. A complex model should be compared against these.
+
+
+21. REINFORCEMENT LEARNING
+--------------------------
+Reinforcement Learning models an agent interacting with an environment.
+
+Core terms:
+- Agent: the learner or decision-maker.
+- Environment: the system with which the agent interacts.
+- State: a representation of the current situation.
+- Observation: information available to the agent.
+- Action: a decision made by the agent.
+- Reward: feedback associated with an action or outcome.
+- Policy: a strategy mapping states or observations to actions.
+- Return: accumulated future reward.
+- Value function: expected return from a state or state-action pair.
+
+Important approaches:
+- Q-learning.
+- Deep Q-Networks (DQN).
+- Policy Gradient methods.
+- Actor-Critic methods.
+- Proximal Policy Optimisation (PPO).
+
+Key challenge:
+The agent must balance exploration (trying actions to learn) and exploitation
+(using actions that are currently believed to be good).
+
+RL can be difficult to train because feedback may be delayed, rewards may be
+sparse, and small environment changes can affect behaviour.
+
+
+22. GENERATIVE AI AND LARGE LANGUAGE MODELS
+-------------------------------------------
+Generative AI refers to systems that create new content, such as text, images,
+audio, video, or code.
+
+A Large Language Model (LLM) is a neural network trained on large amounts of
+text and related data to model language patterns. Many modern LLMs use the
+Transformer architecture.
+
+Common concepts:
+
+Pretraining:
+Learning broad representations or prediction behaviour from a large dataset.
+
+Next-token prediction:
+A common training objective in which the model predicts the next token given
+the previous context.
+
+Fine-tuning:
+Further training a pretrained model on a more specific dataset or task.
+
+Instruction tuning:
+Training a model to respond to instructions and requests.
+
+Preference optimisation:
+Methods that adjust model behaviour using preference information or feedback.
+
+Prompt:
+The input instructions and context provided to a model.
+
+Context window:
+The amount of input and generated content the model can consider in one
+processing context, subject to the model's limits.
+
+Retrieval-Augmented Generation (RAG):
+A system that retrieves relevant external information and supplies it to a
+generative model as context. A typical RAG system includes document ingestion,
+chunking, embeddings, vector or hybrid search, retrieval, optional reranking,
+and answer generation.
+
+Vector database:
+A system designed to store and search vector representations, often using
+similarity or nearest-neighbour methods.
+
+Hallucination:
+A generated statement that is unsupported, incorrect, or invented. Retrieval,
+verification, constrained generation, and human review can reduce risk but do
+not guarantee that hallucinations disappear.
+
+LLMs can be useful but have limitations involving factual reliability,
+reasoning, bias, privacy, security, training data, and computational cost.
+
+
+23. INTERPRETABILITY, EXPLAINABILITY, AND FAIRNESS
+-------------------------------------------------
+Interpretability and explainability concern how people understand a model's
+behaviour and predictions.
+
+Methods include:
+- Linear model coefficients.
+- Decision-tree visualisation.
+- Permutation feature importance.
+- Partial Dependence Plots.
+- SHAP values.
+- LIME.
+- Example-based explanations.
+- Counterfactual explanations.
+
+Feature importance is not necessarily causal. An explanation method may be
+approximate, unstable, or misleading if interpreted without care.
+
+Fairness:
+A model may perform differently across demographic, geographic, or other
+groups. Evaluation should consider the people affected by the system and the
+relevant legal and ethical context.
+
+Important questions:
+- Is the dataset representative?
+- Are labels reliable and appropriate?
+- Do error rates differ between groups?
+- Could a feature act as a proxy for a sensitive attribute?
+- Who benefits and who may be harmed?
+- Is there a way to appeal or request human review?
+
+Privacy and security:
+ML systems may reveal or memorise sensitive information. Protect data,
+restrict access, minimise collection, and assess risks such as model inversion,
+membership inference, data poisoning, and adversarial examples.
+
+A model with high average accuracy can still be unsafe or unsuitable for a
+particular application.
+
+
+24. MLOPS AND PRODUCTION DEPLOYMENT
+-----------------------------------
+MLOps combines machine learning, software engineering, data engineering, and
+operations practices to build and maintain dependable ML systems.
+
+A production ML system often includes:
+- Data ingestion.
+- Data validation.
+- Feature processing.
+- Model training.
+- Experiment tracking.
+- Model evaluation.
+- Model registry or versioning.
+- Deployment.
+- Monitoring.
+- Retraining and rollback procedures.
+
+Experiment tracking:
+Records parameters, metrics, code versions, and model artefacts for each run.
+Tools include MLflow and Weights & Biases.
+
+Model registry:
+Stores model versions and their metadata, approval status, and deployment
+information.
+
+Model serving:
+Makes a trained model available for predictions. Common methods include:
+- REST or HTTP APIs.
+- Batch inference.
+- Streaming inference.
+- On-device or edge inference.
+- Embedded inference within an application.
+
+Deployment options:
+- FastAPI or Flask for Python APIs.
+- Docker for containerisation.
+- Cloud services for managed inference.
+- Kubernetes for container orchestration at scale.
+- ONNX or other formats for compatible cross-platform inference.
+- Mobile or edge runtimes for constrained devices.
+
+Monitoring:
+Monitor more than server uptime. Useful signals include:
+- Prediction volume and latency.
+- Error rates and resource usage.
+- Input data quality.
+- Feature and prediction distributions.
+- Model performance when labels become available.
+- Data drift and concept drift.
+- Performance across important groups.
+
+Data drift:
+The input data distribution changes over time.
+
+Concept drift:
+The relationship between inputs and the target changes over time.
+
+A model can become less useful even when the software continues running
+normally. Monitoring and a clear retraining or rollback process are essential.
+
+
+25. TOOLS AND LIBRARIES
+-----------------------
+
+Programming languages:
+- Python: widely used for data science and ML.
+- R: used in statistics, data analysis, and research.
+- SQL: essential for retrieving and transforming data.
+- C++: used in performance-sensitive systems and some ML infrastructure.
+- Java: used in enterprise systems and production data platforms.
+- Julia: used in numerical and scientific computing.
+
+Python foundations:
+- NumPy: numerical arrays and vectorised computation.
+- pandas: tabular data manipulation.
+- Matplotlib: plotting and visualisation.
+- Seaborn: statistical visualisation.
+- SciPy: scientific computing and optimisation.
+- Jupyter: interactive notebooks.
+
+Classical ML:
+- scikit-learn: preprocessing, classical algorithms, pipelines, and evaluation.
+- XGBoost: gradient-boosted trees.
+- LightGBM: efficient gradient boosting.
+- CatBoost: gradient boosting with strong categorical-feature support.
+
+Deep Learning:
+- PyTorch: tensor computation and neural network training.
+- TensorFlow: deep learning and production-oriented tools.
+- Keras: high-level neural network API.
+- JAX: composable numerical computing and automatic differentiation.
+
+Computer Vision:
+- OpenCV: image and video processing.
+- torchvision: common vision datasets, transforms, and models for PyTorch.
+- Albumentations: image augmentation.
+- segmentation-models-pytorch: segmentation model implementations.
+- Hugging Face: model and dataset ecosystem, including vision resources.
+
+NLP and generative AI:
+- Hugging Face Transformers.
+- Tokenizers.
+- spaCy.
+- NLTK.
+- Sentence Transformers.
+- Vector search tools and databases.
+
+Development and operations:
+- Git and GitHub: version control and collaboration.
+- Docker: packaging applications and dependencies.
+- FastAPI: building APIs.
+- PostgreSQL and other databases: storing application and operational data.
+- MLflow: experiment and model lifecycle tracking.
+- Weights & Biases: experiment tracking and visualisation.
+- Cloud platforms: storage, compute, training, and model hosting.
+
+Hardware:
+- CPU: general-purpose computation.
+- GPU: parallel computation useful for many neural network workloads.
+- TPU and other accelerators: specialised hardware for certain workloads.
+- RAM and GPU memory: constrain dataset and model size.
+
+Use a tool because it solves a real problem, not simply because it is popular.
+
+
+26. COMMON MACHINE LEARNING APPLICATIONS
+----------------------------------------
+Healthcare:
+Image analysis, risk estimation, monitoring, and research support. High-stakes
+clinical applications require rigorous validation and appropriate oversight.
+
+Finance:
+Fraud detection, credit risk estimation, forecasting, document processing,
+algorithmic trading research, and customer analytics. Financial prediction is
+especially difficult because markets are noisy, adaptive, and affected by
+changing conditions.
+
+Retail and e-commerce:
+Demand forecasting, recommendation, pricing support, inventory planning, and
+customer segmentation.
+
+Manufacturing:
+Predictive maintenance, visual quality inspection, process optimisation, and
+anomaly detection.
+
+Transport:
+Route and demand prediction, driver assistance, traffic forecasting, and
+autonomous-system research.
+
+Agriculture:
+Crop monitoring, disease detection, yield estimation, and resource planning.
+
+Education:
+Learning recommendations, content organisation, and feedback support.
+
+Cybersecurity:
+Anomaly detection, spam filtering, malware analysis, and alert prioritisation.
+
+Climate and science:
+Weather modelling, remote-sensing analysis, materials discovery, and scientific
+data analysis.
+
+
+27. COMMON MISTAKES AND PRACTICAL ADVICE
+---------------------------------------
+1. Starting with a complex model before understanding the problem.
+2. Ignoring the quality and meaning of the labels.
+3. Using accuracy as the only metric.
+4. Forgetting to create a simple baseline.
+5. Preprocessing the full dataset before splitting it.
+6. Allowing the same person, patient, device, or near-duplicate image to appear
+   across training and test sets when that invalidates the evaluation.
+7. Tuning repeatedly against the test set.
+8. Treating correlation as causation.
+9. Removing outliers without investigating them.
+10. Ignoring class imbalance.
+11. Reporting only the best run instead of repeatable results.
+12. Failing to save code, configuration, model versions, and random seeds.
+13. Deploying without testing latency, memory, and input validation.
+14. Assuming a model will remain accurate forever.
+15. Using a model in a high-stakes setting without suitable review and safeguards.
+
+Good practice:
+- Write down the problem definition before training.
+- Understand every feature and its availability at prediction time.
+- Keep a reliable train/validation/test strategy.
+- Build a baseline.
+- Use reproducible experiments.
+- Track more than one metric.
+- Inspect examples where the model fails.
+- Compare against simple alternatives.
+- Document limitations.
+- Test the entire inference pipeline, not only the model file.
+- Monitor performance after deployment.
+
+
+28. A SUGGESTED LEARNING ROADMAP
+-------------------------------
+The order below builds from programming foundations toward practical projects
+and deeper specialisation.
+
+PHASE 1: Python and Programming Foundations
+- Python syntax, functions, classes, modules, and exceptions.
+- Lists, dictionaries, tuples, sets, and comprehensions.
+- File handling and virtual environments.
+- NumPy arrays and vectorisation.
+- pandas DataFrames.
+- Plotting with Matplotlib.
+- Basic Git and Jupyter Notebook use.
+
+PHASE 2: Mathematics for ML
+- Vectors and matrices.
+- Matrix multiplication and dot products.
+- Derivatives and gradients.
+- Probability and common distributions.
+- Mean, variance, covariance, and correlation.
+- Bayes' theorem.
+- Basic optimisation.
+
+PHASE 3: Data Analysis
+- Loading CSV, JSON, and database data.
+- Data cleaning.
+- Exploratory data analysis.
+- Missing values and outliers.
+- Visualisation.
+- Train/test splitting.
+- Feature engineering.
+
+PHASE 4: Classical Machine Learning
+- Linear and Logistic Regression.
+- KNN.
+- Naive Bayes.
+- Decision Trees.
+- Random Forests.
+- Support Vector Machines.
+- Gradient Boosting.
+- Clustering and PCA.
+- Evaluation metrics and cross-validation.
+- scikit-learn pipelines.
+
+PHASE 5: Build End-to-End Projects
+For each project:
+1. Define the problem and success metric.
+2. Find or collect appropriate data.
+3. Explore and clean the data.
+4. Build a baseline.
+5. Train and compare models.
+6. Evaluate on held-out data.
+7. Analyse errors.
+8. Create a reproducible inference pipeline.
+9. Build an API or application.
+10. Document the results and limitations.
+
+Possible projects:
+- House-price prediction.
+- Customer churn classification.
+- Fraud detection with imbalanced data.
+- Product recommendation.
+- Demand forecasting.
+- News or review classification.
+
+PHASE 6: Deep Learning
+- Tensors and automatic differentiation.
+- Neural network basics.
+- Forward and backward propagation.
+- Loss functions and optimisers.
+- Training loops in PyTorch.
+- Regularisation and learning-rate schedules.
+- GPU training and checkpointing.
+
+PHASE 7: Choose a Specialisation
+Computer Vision:
+Classification, detection, segmentation, tracking, and vision transformers.
+
+NLP:
+Text classification, embeddings, sequence modelling, transformers, and RAG.
+
+Time Series:
+Forecasting, temporal validation, and sequential models.
+
+Recommendation:
+Collaborative filtering, ranking, and retrieval.
+
+Reinforcement Learning:
+Markov decision processes, value functions, policy learning, and exploration.
+
+Generative AI:
+Transformers, language-model training, fine-tuning, retrieval, evaluation, and
+safe deployment.
+
+PHASE 8: Production ML
+- Build inference APIs.
+- Package applications with Docker.
+- Track experiments.
+- Version model artefacts.
+- Monitor production behaviour.
+- Test reliability and performance.
+- Learn cloud deployment basics.
+
+Do not rush through every topic. Learn a concept, implement it, test it, and
+use it in a project. A small number of carefully evaluated projects teaches
+more than many projects where only the training command is run.
+
+
+29. GLOSSARY OF IMPORTANT TERMS
+-------------------------------
+AI: Artificial Intelligence; the broad field of intelligent computer systems.
+
+Algorithm: A procedure or method for solving a computational problem.
+
+Batch: A subset of examples processed together during training.
+
+Bias: In ML, can refer to model assumptions or systematic prediction error.
+The word also has broader meanings in data and social contexts.
+
+Class: A category predicted by a classification model.
+
+Dataset: A collection of examples.
+
+Deep Learning: ML based on neural networks with multiple layers.
+
+Deployment: Making a model available for use in an application or process.
+
+Embedding: A learned numerical representation of an item.
+
+Epoch: One complete pass through the training dataset.
+
+Feature: An input variable used for prediction.
+
+Feature engineering: Creating or transforming input variables.
+
+Generalisation: Performance on new data beyond the training examples.
+
+Gradient: A vector of partial derivatives describing how a function changes.
+
+Hyperparameter: A model or training setting chosen outside the fitted
+parameters, such as tree depth or learning rate.
+
+Inference: Using a trained model to produce predictions.
+
+Label: A known target value attached to a training example.
+
+Learning rate: A setting that controls the size of optimisation updates.
+
+Loss function: A numerical objective used to measure prediction error or
+another training goal.
+
+Model: A learned mathematical function or system that maps inputs to outputs.
+
+Overfitting: Learning training-specific patterns that do not generalise well.
+
+Parameter: A value learned by a model during training.
+
+Prediction: The output produced by a model for an input.
+
+Preprocessing: Transforming raw data into a suitable model input.
+
+Regularisation: Methods that discourage undesirable model complexity or
+improve generalisation.
+
+Supervised learning: Learning from examples with known targets.
+
+Tensor: A generalisation of scalars, vectors, and matrices to multiple
+dimensions; a common data structure in deep learning.
+
+Training: The process of fitting model parameters using data.
+
+Underfitting: Failing to learn enough of the important patterns in the data.
+
+Unsupervised learning: Learning patterns from data without supplied target
+labels.
+
+Validation set: Data used during development to compare models and tune
+settings.
+
+Weights: Learnable numerical parameters in many models.
+
+
+30. FINAL PERSPECTIVE
+---------------------
+Machine Learning is not just a collection of algorithms. It is a complete
+problem-solving discipline involving data, mathematics, software engineering,
+experimentation, evaluation, and ongoing maintenance.
+
+A successful ML project does not necessarily use the biggest neural network or
+the most complicated algorithm. It uses a method that is appropriate for the
+problem, learns from reliable data, is evaluated honestly, and works within
+real-world constraints.
+
+The most important habit is to question the result:
+- What did the model learn?
+- What evidence supports its performance?
+- Could information have leaked into the evaluation?
+- Which examples does it get wrong?
+- Does it work for the people and conditions that matter?
+- Will it continue to work after deployment?
+
+Build a strong foundation, implement the mathematics and algorithms yourself
+when useful, use established libraries when appropriate, and treat evaluation
+and reproducibility as essential parts of the work.
+
+END OF GUIDE

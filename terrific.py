@@ -5,6 +5,7 @@ import json
 import math
 import os
 import time
+import tempfile
 
 class EmbeddingLayer:
     def __init__(self,vocab_size,embedding_dim):
@@ -154,7 +155,7 @@ class CrossEntropyWithSoftmax:
         diff = logits_flat-max_float
 
         lse = max_float+ np.log(np.sum(np.exp(diff),axis=-1,keepdims=True))
-        log_softmax = np.expand_dims(logits_flat[np.arange(B*T),labels_flat],axis=-1)-lse
+        log_softmax = np.expand_dims(logits_flat[np.arange(B*T),labels_flat], axis=-1)-lse
 
         self.lse = lse
         self.logits_flat = logits_flat
@@ -484,31 +485,6 @@ class CharTokenizer:
         return "".join(self.itos[int(i)] for i in ids)
 
 
-def make_synthetic_corpus(n_sentences=4000, seed=0):
-    rng = np.random.default_rng(seed)
-    subjects = ["the cat", "the dog", "a bird", "the little fish", "my friend",
-                "the old man", "a happy child", "the green frog"]
-    verbs = ["sat on", "jumped over", "looked at", "ran to", "slept under", "walked past"]
-    objects = ["the mat", "the red box", "a big tree", "the warm sun", "the quiet river",
-               "a small house"]
-    adjectives = ["fat", "black", "smart", "tired", "happy", "small"]
-
-    def pick(items):
-        return items[int(rng.integers(len(items)))]
-
-    lines = []
-    for _ in range(n_sentences):
-        r = rng.random()
-        if r < 0.3:
-            lines.append(f"{pick(subjects)} is {pick(adjectives)}.")
-        elif r < 0.8:
-            lines.append(f"{pick(subjects)} {pick(verbs)} {pick(objects)}.")
-        else:
-            lines.append(f"{pick(subjects)} {pick(verbs)} {pick(objects)} and then "
-                         f"{pick(subjects)} {pick(verbs)} {pick(objects)}.")
-    return "\n".join(lines) + "\n"
-
-
 def get_batch(data, batch_size, block_size, rng):
     starts = rng.integers(0, len(data) - block_size - 1, size=batch_size)
     x = np.stack([data[s:s + block_size] for s in starts])
@@ -526,10 +502,20 @@ def estimate_loss(model, data, batch_size, block_size, rng, n_batches=10):
 
 
 def save_checkpoint(path, model, tokenizer):
-    arrays = {f"param::{k}": v for k, v in model.state_dict().items()}
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+
+    arrays = {
+        f"param::{k}": v
+        for k, v in model.state_dict().items()
+    }
+
     arrays["config_json"] = np.array(json.dumps(model.config))
     arrays["chars_json"] = np.array(json.dumps(tokenizer.chars))
+
     np.savez(path, **arrays)
+
+    print(f"Checkpoint saved successfully: {path}")
 
 
 def load_checkpoint(path):
@@ -624,13 +610,15 @@ def run_tests(verbose=True):
         print("     failing tensors:", sorted(set(failures)))
 
     tok = CharTokenizer(text="abcdefghijk")
-    save_checkpoint("/tmp/_terrific_test.npz", model, tok)
-    model2, tok2 = load_checkpoint("/tmp/_terrific_test.npz")
-    la, _ = model.forward(x)
-    lb, _ = model2.forward(x)
-    report("save / load checkpoint reproduces outputs",
-           np.allclose(la, lb) and tok2.chars == tok.chars)
-    os.remove("/tmp/_terrific_test.npz")
+    # Use a temporary directory so this self-test works on Windows and Linux.
+    with tempfile.TemporaryDirectory() as test_dir:
+        test_path = os.path.join(test_dir, "_terrific_test.npz")
+        save_checkpoint(test_path, model, tok)
+        model2, tok2 = load_checkpoint(test_path)
+        la, _ = model.forward(x)
+        lb, _ = model2.forward(x)
+        report("save / load checkpoint reproduces outputs",
+               np.allclose(la, lb) and tok2.chars == tok.chars)
 
     print("ALL TESTS PASSED" if ok else "SOME TESTS FAILED")
     return ok
@@ -639,7 +627,7 @@ def run_tests(verbose=True):
 def main():
     ap = argparse.ArgumentParser(description="GPT from scratch in NumPy")
     ap.add_argument("--check", action="store_true", help="run self-tests / gradient check and exit")
-    ap.add_argument("--data", type=str, default=None, help="path to a .txt training file (default: synthetic corpus)")
+    ap.add_argument("--data", type=str, default=None, help="path to the .txt training file (required when training)")
     ap.add_argument("--load", type=str, default=None, help="load a checkpoint and skip training")
     ap.add_argument("--save", type=str, default=None, help="save a checkpoint after training")
     ap.add_argument("--steps", type=int, default=600)
@@ -670,18 +658,32 @@ def main():
         model, tokenizer = load_checkpoint(args.load)
         print(f"Loaded {args.load} ({model.num_params():,} parameters)")
     else:
-        if args.data:
-            with open(args.data, "r", encoding="utf-8") as f:
-                text = f.read()
-            print(f"Loaded {args.data}: {len(text):,} characters")
-        else:
-            text = make_synthetic_corpus()
-            print(f"Using synthetic corpus: {len(text):,} characters")
+        if not args.data:
+            ap.error("--data is required when training a new model. Provide the path to your .txt file.")
+        if not os.path.isfile(args.data):
+            ap.error(f"training file not found: {args.data!r}. Check the path and try again.")
+
+        with open(args.data, "r", encoding="utf-8-sig") as f:
+            text = f.read()
+        if not text.strip():
+            ap.error(f"training file is empty: {args.data!r}")
+        if len(text) <= args.block_size + 1:
+            ap.error(
+                f"training file is too short ({len(text)} characters) for block_size={args.block_size}. "
+                f"Provide a longer .txt file or reduce --block_size."
+            )
+        print(f"Loaded {args.data}: {len(text):,} characters")
 
         tokenizer = CharTokenizer(text)
         data = tokenizer.encode(text)
         split = int(0.9 * len(data))
         train_data, val_data = data[:split], data[split:]
+        if len(train_data) <= args.block_size + 1 or len(val_data) <= args.block_size + 1:
+            ap.error(
+                "the .txt file is too small for the selected block_size and 90/10 train-validation split. "
+                f"It produced {len(train_data)} training characters and {len(val_data)} validation characters. "
+                "Provide a longer text file or reduce --block_size."
+            )
         print(f"vocab size = {tokenizer.vocab_size}, train tokens = {len(train_data):,}, val tokens = {len(val_data):,}")
 
         model = GPT(tokenizer.vocab_size, args.block_size, args.d_model, args.n_heads, args.n_layers)
