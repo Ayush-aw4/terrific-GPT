@@ -62,7 +62,7 @@ python terrific.py --check
 **2. Train.** Place your training text file next to `terrific.py`:
 
 ```bash
-python terrific.py --data "machine_learning_comprehensive_guide(1).txt" --steps 2250 --d_model 128 --n_layers 4 --n_heads 4 --batch_size 16 --block_size 48 --lr 0.001 --warmup 100 --save terrific2.npz
+python terrific.py --data ".\datasets\machine_learning_comprehensive_guide.txt" --steps 2250 --d_model 128 --n_layers 4 --n_heads 4 --batch_size 16 --block_size 48 --lr 0.001 --warmup 100 --save terrific2.npz
 ```
 
 **3. Generate** from the saved model:
