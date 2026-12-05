@@ -77,6 +77,47 @@ class ReLU:
     def get_params(self):
         return []
 
+class LayerNorm:
+    def __init__(self, dim, epsilon=1e-5):
+        self.dim = dim
+        self.epsilon = epsilon
+
+        self.gamma = np.ones(dim)
+        self.beta = np.zeros(dim)
+        self.grad_gamma = np.zeros(dim)
+        self.grad_beta = np.zeros(dim)
+
+        self.x_hat = None
+        self.std = None
+
+    def forward(self, inputs):
+        mean = np.mean(inputs, axis=-1, keepdims=True)
+        mu = inputs - mean
+        variance = np.mean(mu ** 2, axis=-1, keepdims=True)
+        std = np.sqrt(variance + self.epsilon)
+        x_hat = mu / std
+
+        self.x_hat = x_hat
+        self.std = std
+        return self.gamma * x_hat + self.beta
+
+    def backward(self, prev_grad):
+        D = self.dim
+        self.grad_gamma += (prev_grad * self.x_hat).reshape(-1, D).sum(axis=0)
+        self.grad_beta += prev_grad.reshape(-1, D).sum(axis=0)
+
+        d_xhat = prev_grad * self.gamma
+        d_x = (
+            d_xhat
+            - np.mean(d_xhat, axis=-1, keepdims=True)
+            - self.x_hat * np.mean(d_xhat * self.x_hat, axis=-1, keepdims=True)
+        ) / self.std
+        return d_x
+
+    def get_params(self):
+        return [("gamma", self.gamma, self.grad_gamma),
+                ("beta", self.beta, self.grad_beta)]
+    
 class Softmax:
     def __init__(self):
         self.softmax_out = None
