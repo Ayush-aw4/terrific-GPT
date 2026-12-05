@@ -154,7 +154,7 @@ class CrossEntropyWithSoftmax:
         diff = logits_flat-max_float
 
         lse = max_float+ np.log(np.sum(np.exp(diff),axis=-1,keepdims=True))
-        log_softmax = np.expand_dims(logits_flat[np.arange(B*T),labels_flat],aixs=-1)-lse
+        log_softmax = np.expand_dims(logits_flat[np.arange(B*T),labels_flat],axis=-1)-lse
 
         self.lse = lse
         self.logits_flat = logits_flat
