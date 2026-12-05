@@ -63,6 +63,20 @@ class Linear:
             params.append(("bias", self.bias, self.grad_bias))
         return params
 
+class ReLU:
+    def __init__(self):
+        self.inputs = None
+
+    def forward(self, inputs):
+        self.inputs = inputs
+        return np.maximum(inputs, 0.0)
+
+    def backward(self, prev_grad):
+        return prev_grad * (self.inputs > 0)
+
+    def get_params(self):
+        return []
+
 class Softmax:
     def __init__(self):
         self.softmax_out = None
